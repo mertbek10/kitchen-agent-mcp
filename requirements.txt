@@ -1,0 +1,14 @@
+# MCP (server + client). Note: mcp 2.x renamed FastMCP to MCPServer.
+mcp>=2.3,<3
+pydantic>=2.14,<3
+
+# LLM providers (one is enough; selected with LLM_PROVIDER in .env)
+google-genai>=3.9,<4
+anthropic>=2.20,<3
+
+# Terminal UI and configuration
+rich>=15.0,<16
+python-dotenv>=1.2,<2
+
+# Tests
+pytest>=9.2,<10

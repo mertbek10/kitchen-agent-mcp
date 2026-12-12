@@ -1,0 +1,139 @@
+{
+  "_comment": "All ingredient quantities and nutrition values are PER SERVING. Basic pantry staples (salt, water, spices, sugar) are always assumed available.",
+  "recipes": [
+    {"id": 1, "name": "Menemen (Turkish scrambled eggs)", "time_min": 15, "difficulty": "easy",
+     "tags": ["vegetarian", "gluten-free", "breakfast"],
+     "ingredients": [{"name": "egg", "quantity": 2, "unit": "piece"}, {"name": "tomato", "quantity": 1.5, "unit": "piece"}, {"name": "green pepper", "quantity": 1, "unit": "piece"}, {"name": "olive oil", "quantity": 10, "unit": "ml"}, {"name": "salt", "quantity": 1, "unit": "pinch"}],
+     "nutrition": {"calories": 260, "protein_g": 14, "carbs_g": 9, "fat_g": 19}},
+
+    {"id": 2, "name": "Veggie Omelette", "time_min": 12, "difficulty": "easy",
+     "tags": ["vegetarian", "gluten-free", "breakfast"],
+     "ingredients": [{"name": "egg", "quantity": 2, "unit": "piece"}, {"name": "green pepper", "quantity": 0.5, "unit": "piece"}, {"name": "onion", "quantity": 0.25, "unit": "piece"}, {"name": "white cheese", "quantity": 30, "unit": "g"}, {"name": "butter", "quantity": 5, "unit": "g"}, {"name": "parsley", "quantity": 0.1, "unit": "bunch"}],
+     "nutrition": {"calories": 310, "protein_g": 18, "carbs_g": 6, "fat_g": 24}},
+
+    {"id": 3, "name": "Creamy Mushroom Pasta", "time_min": 25, "difficulty": "easy",
+     "tags": ["vegetarian"],
+     "ingredients": [{"name": "pasta", "quantity": 100, "unit": "g"}, {"name": "mushroom", "quantity": 100, "unit": "g"}, {"name": "cream", "quantity": 100, "unit": "ml"}, {"name": "garlic", "quantity": 1, "unit": "clove"}, {"name": "butter", "quantity": 10, "unit": "g"}],
+     "nutrition": {"calories": 820, "protein_g": 20, "carbs_g": 85, "fat_g": 44}},
+
+    {"id": 4, "name": "Tomato Sauce Pasta", "time_min": 20, "difficulty": "easy",
+     "tags": ["vegan", "vegetarian"],
+     "ingredients": [{"name": "pasta", "quantity": 100, "unit": "g"}, {"name": "tomato", "quantity": 1.5, "unit": "piece"}, {"name": "garlic", "quantity": 1, "unit": "clove"}, {"name": "olive oil", "quantity": 15, "unit": "ml"}, {"name": "tomato paste", "quantity": 10, "unit": "g"}],
+     "nutrition": {"calories": 520, "protein_g": 14, "carbs_g": 88, "fat_g": 13}},
+
+    {"id": 5, "name": "Garlic Yogurt Pasta", "time_min": 20, "difficulty": "easy",
+     "tags": ["vegetarian"],
+     "ingredients": [{"name": "pasta", "quantity": 100, "unit": "g"}, {"name": "yogurt", "quantity": 100, "unit": "g"}, {"name": "garlic", "quantity": 1, "unit": "clove"}, {"name": "butter", "quantity": 10, "unit": "g"}],
+     "nutrition": {"calories": 610, "protein_g": 19, "carbs_g": 85, "fat_g": 21}},
+
+    {"id": 6, "name": "Red Lentil Soup", "time_min": 30, "difficulty": "easy",
+     "tags": ["vegetarian", "soup"],
+     "ingredients": [{"name": "red lentil", "quantity": 60, "unit": "g"}, {"name": "onion", "quantity": 0.25, "unit": "piece"}, {"name": "carrot", "quantity": 0.25, "unit": "piece"}, {"name": "butter", "quantity": 5, "unit": "g"}, {"name": "flour", "quantity": 5, "unit": "g"}, {"name": "lemon", "quantity": 0.25, "unit": "piece"}],
+     "nutrition": {"calories": 240, "protein_g": 13, "carbs_g": 38, "fat_g": 5}},
+
+    {"id": 7, "name": "Chicken Saute", "time_min": 30, "difficulty": "medium",
+     "tags": ["gluten-free", "high-protein"],
+     "ingredients": [{"name": "chicken breast", "quantity": 150, "unit": "g"}, {"name": "green pepper", "quantity": 1, "unit": "piece"}, {"name": "tomato", "quantity": 1, "unit": "piece"}, {"name": "onion", "quantity": 0.5, "unit": "piece"}, {"name": "olive oil", "quantity": 10, "unit": "ml"}],
+     "nutrition": {"calories": 330, "protein_g": 38, "carbs_g": 10, "fat_g": 15}},
+
+    {"id": 8, "name": "Oven Chicken and Potatoes", "time_min": 50, "difficulty": "easy",
+     "tags": ["gluten-free", "high-protein"],
+     "ingredients": [{"name": "chicken breast", "quantity": 150, "unit": "g"}, {"name": "potato", "quantity": 2, "unit": "piece"}, {"name": "olive oil", "quantity": 15, "unit": "ml"}, {"name": "garlic", "quantity": 1, "unit": "clove"}],
+     "nutrition": {"calories": 520, "protein_g": 40, "carbs_g": 45, "fat_g": 19}},
+
+    {"id": 9, "name": "Chicken Pilaf", "time_min": 35, "difficulty": "medium",
+     "tags": ["gluten-free"],
+     "ingredients": [{"name": "rice", "quantity": 80, "unit": "g"}, {"name": "chicken breast", "quantity": 100, "unit": "g"}, {"name": "butter", "quantity": 10, "unit": "g"}],
+     "nutrition": {"calories": 560, "protein_g": 31, "carbs_g": 64, "fat_g": 18}},
+
+    {"id": 10, "name": "Plain Rice Pilaf", "time_min": 25, "difficulty": "easy",
+     "tags": ["vegetarian", "gluten-free"],
+     "ingredients": [{"name": "rice", "quantity": 80, "unit": "g"}, {"name": "butter", "quantity": 10, "unit": "g"}],
+     "nutrition": {"calories": 360, "protein_g": 6, "carbs_g": 63, "fat_g": 9}},
+
+    {"id": 11, "name": "Bulgur Pilaf", "time_min": 25, "difficulty": "easy",
+     "tags": ["vegetarian"],
+     "ingredients": [{"name": "bulgur", "quantity": 80, "unit": "g"}, {"name": "onion", "quantity": 0.25, "unit": "piece"}, {"name": "tomato paste", "quantity": 10, "unit": "g"}, {"name": "tomato", "quantity": 0.5, "unit": "piece"}, {"name": "butter", "quantity": 10, "unit": "g"}],
+     "nutrition": {"calories": 380, "protein_g": 10, "carbs_g": 66, "fat_g": 10}},
+
+    {"id": 12, "name": "Olive Oil Potato Stew", "time_min": 40, "difficulty": "easy",
+     "tags": ["vegan", "vegetarian", "gluten-free"],
+     "ingredients": [{"name": "potato", "quantity": 2, "unit": "piece"}, {"name": "onion", "quantity": 0.5, "unit": "piece"}, {"name": "carrot", "quantity": 0.5, "unit": "piece"}, {"name": "olive oil", "quantity": 15, "unit": "ml"}, {"name": "tomato paste", "quantity": 10, "unit": "g"}],
+     "nutrition": {"calories": 340, "protein_g": 6, "carbs_g": 52, "fat_g": 13}},
+
+    {"id": 13, "name": "Potato and Egg Skillet", "time_min": 25, "difficulty": "easy",
+     "tags": ["vegetarian", "gluten-free", "breakfast"],
+     "ingredients": [{"name": "potato", "quantity": 1.5, "unit": "piece"}, {"name": "egg", "quantity": 2, "unit": "piece"}, {"name": "olive oil", "quantity": 15, "unit": "ml"}, {"name": "onion", "quantity": 0.25, "unit": "piece"}],
+     "nutrition": {"calories": 420, "protein_g": 15, "carbs_g": 38, "fat_g": 23}},
+
+    {"id": 14, "name": "Chickpea Salad", "time_min": 10, "difficulty": "easy",
+     "tags": ["vegan", "vegetarian", "gluten-free", "salad"],
+     "ingredients": [{"name": "chickpea", "quantity": 150, "unit": "g"}, {"name": "tomato", "quantity": 1, "unit": "piece"}, {"name": "green pepper", "quantity": 0.5, "unit": "piece"}, {"name": "parsley", "quantity": 0.25, "unit": "bunch"}, {"name": "lemon", "quantity": 0.5, "unit": "piece"}, {"name": "olive oil", "quantity": 10, "unit": "ml"}],
+     "nutrition": {"calories": 300, "protein_g": 12, "carbs_g": 36, "fat_g": 12}},
+
+    {"id": 15, "name": "Hummus", "time_min": 10, "difficulty": "easy",
+     "tags": ["vegan", "vegetarian", "gluten-free"],
+     "ingredients": [{"name": "chickpea", "quantity": 150, "unit": "g"}, {"name": "garlic", "quantity": 1, "unit": "clove"}, {"name": "lemon", "quantity": 0.5, "unit": "piece"}, {"name": "olive oil", "quantity": 15, "unit": "ml"}, {"name": "tahini", "quantity": 20, "unit": "g"}],
+     "nutrition": {"calories": 390, "protein_g": 14, "carbs_g": 30, "fat_g": 24}},
+
+    {"id": 16, "name": "Cacik (yogurt and cucumber)", "time_min": 5, "difficulty": "easy",
+     "tags": ["vegetarian", "gluten-free"],
+     "ingredients": [{"name": "yogurt", "quantity": 150, "unit": "g"}, {"name": "cucumber", "quantity": 1, "unit": "piece"}, {"name": "garlic", "quantity": 0.5, "unit": "clove"}, {"name": "dried mint", "quantity": 1, "unit": "pinch"}],
+     "nutrition": {"calories": 120, "protein_g": 8, "carbs_g": 10, "fat_g": 5}},
+
+    {"id": 17, "name": "Kisir (bulgur salad)", "time_min": 20, "difficulty": "easy",
+     "tags": ["vegan", "vegetarian", "salad"],
+     "ingredients": [{"name": "bulgur", "quantity": 60, "unit": "g"}, {"name": "tomato", "quantity": 1, "unit": "piece"}, {"name": "tomato paste", "quantity": 10, "unit": "g"}, {"name": "parsley", "quantity": 0.25, "unit": "bunch"}, {"name": "lemon", "quantity": 0.5, "unit": "piece"}, {"name": "olive oil", "quantity": 15, "unit": "ml"}, {"name": "onion", "quantity": 0.25, "unit": "piece"}],
+     "nutrition": {"calories": 340, "protein_g": 8, "carbs_g": 52, "fat_g": 12}},
+
+    {"id": 18, "name": "Cheese Gozleme", "time_min": 35, "difficulty": "medium",
+     "tags": ["vegetarian"],
+     "ingredients": [{"name": "flour", "quantity": 100, "unit": "g"}, {"name": "white cheese", "quantity": 60, "unit": "g"}, {"name": "yogurt", "quantity": 30, "unit": "g"}, {"name": "butter", "quantity": 10, "unit": "g"}, {"name": "parsley", "quantity": 0.1, "unit": "bunch"}],
+     "nutrition": {"calories": 560, "protein_g": 20, "carbs_g": 72, "fat_g": 21}},
+
+    {"id": 19, "name": "Crepes", "time_min": 20, "difficulty": "easy",
+     "tags": ["vegetarian", "breakfast", "dessert"],
+     "ingredients": [{"name": "flour", "quantity": 50, "unit": "g"}, {"name": "milk", "quantity": 125, "unit": "ml"}, {"name": "egg", "quantity": 1, "unit": "piece"}, {"name": "butter", "quantity": 5, "unit": "g"}],
+     "nutrition": {"calories": 330, "protein_g": 13, "carbs_g": 40, "fat_g": 13}},
+
+    {"id": 20, "name": "Sutlac (rice pudding)", "time_min": 45, "difficulty": "medium",
+     "tags": ["vegetarian", "gluten-free", "dessert"],
+     "ingredients": [{"name": "rice", "quantity": 30, "unit": "g"}, {"name": "milk", "quantity": 250, "unit": "ml"}, {"name": "sugar", "quantity": 30, "unit": "g"}],
+     "nutrition": {"calories": 310, "protein_g": 9, "carbs_g": 58, "fat_g": 5}},
+
+    {"id": 21, "name": "Spinach and Eggs", "time_min": 15, "difficulty": "easy",
+     "tags": ["vegetarian", "gluten-free", "breakfast"],
+     "ingredients": [{"name": "spinach", "quantity": 150, "unit": "g"}, {"name": "egg", "quantity": 2, "unit": "piece"}, {"name": "onion", "quantity": 0.25, "unit": "piece"}, {"name": "butter", "quantity": 10, "unit": "g"}],
+     "nutrition": {"calories": 270, "protein_g": 15, "carbs_g": 8, "fat_g": 20}},
+
+    {"id": 22, "name": "Zucchini Fritters (Mucver)", "time_min": 30, "difficulty": "medium",
+     "tags": ["vegetarian"],
+     "ingredients": [{"name": "zucchini", "quantity": 1, "unit": "piece"}, {"name": "egg", "quantity": 1, "unit": "piece"}, {"name": "flour", "quantity": 20, "unit": "g"}, {"name": "white cheese", "quantity": 30, "unit": "g"}, {"name": "parsley", "quantity": 0.2, "unit": "bunch"}],
+     "nutrition": {"calories": 280, "protein_g": 14, "carbs_g": 22, "fat_g": 15}},
+
+    {"id": 23, "name": "Karniyarik (stuffed eggplant)", "time_min": 60, "difficulty": "hard",
+     "tags": ["gluten-free"],
+     "ingredients": [{"name": "eggplant", "quantity": 2, "unit": "piece"}, {"name": "ground beef", "quantity": 100, "unit": "g"}, {"name": "tomato", "quantity": 1, "unit": "piece"}, {"name": "onion", "quantity": 0.5, "unit": "piece"}, {"name": "green pepper", "quantity": 1, "unit": "piece"}, {"name": "tomato paste", "quantity": 10, "unit": "g"}],
+     "nutrition": {"calories": 480, "protein_g": 22, "carbs_g": 25, "fat_g": 33}},
+
+    {"id": 24, "name": "Chicken Soup", "time_min": 40, "difficulty": "easy",
+     "tags": ["gluten-free", "soup"],
+     "ingredients": [{"name": "chicken breast", "quantity": 75, "unit": "g"}, {"name": "carrot", "quantity": 0.25, "unit": "piece"}, {"name": "rice", "quantity": 15, "unit": "g"}, {"name": "butter", "quantity": 5, "unit": "g"}, {"name": "lemon", "quantity": 0.25, "unit": "piece"}],
+     "nutrition": {"calories": 210, "protein_g": 20, "carbs_g": 14, "fat_g": 7}},
+
+    {"id": 25, "name": "Yayla Soup (yogurt soup)", "time_min": 30, "difficulty": "easy",
+     "tags": ["vegetarian", "soup"],
+     "ingredients": [{"name": "yogurt", "quantity": 100, "unit": "g"}, {"name": "rice", "quantity": 20, "unit": "g"}, {"name": "flour", "quantity": 5, "unit": "g"}, {"name": "butter", "quantity": 5, "unit": "g"}, {"name": "dried mint", "quantity": 1, "unit": "pinch"}],
+     "nutrition": {"calories": 200, "protein_g": 8, "carbs_g": 26, "fat_g": 7}},
+
+    {"id": 26, "name": "Baked Macaroni", "time_min": 45, "difficulty": "medium",
+     "tags": ["vegetarian"],
+     "ingredients": [{"name": "pasta", "quantity": 100, "unit": "g"}, {"name": "milk", "quantity": 150, "unit": "ml"}, {"name": "flour", "quantity": 10, "unit": "g"}, {"name": "butter", "quantity": 15, "unit": "g"}, {"name": "kashar cheese", "quantity": 40, "unit": "g"}],
+     "nutrition": {"calories": 690, "protein_g": 26, "carbs_g": 90, "fat_g": 25}},
+
+    {"id": 27, "name": "Chicken Wrap", "time_min": 20, "difficulty": "easy",
+     "tags": ["high-protein"],
+     "ingredients": [{"name": "flatbread", "quantity": 1, "unit": "piece"}, {"name": "chicken breast", "quantity": 100, "unit": "g"}, {"name": "tomato", "quantity": 0.5, "unit": "piece"}, {"name": "yogurt", "quantity": 30, "unit": "g"}],
+     "nutrition": {"calories": 450, "protein_g": 33, "carbs_g": 40, "fat_g": 16}}
+  ]
+}

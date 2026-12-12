@@ -1,0 +1,628 @@
+[
+  {
+    "scenario": {
+      "id": 1,
+      "category": "Single tool",
+      "request": "What's in my pantry? Is anything about to expire?",
+      "expect_tools": [
+        "check_pantry"
+      ],
+      "expected_behavior": "Lists the pantry, highlights milk, chicken breast, tomato and parsley as expiring soon and zucchini as expired."
+    },
+    "successful": true,
+    "problems": [],
+    "run": {
+      "request": "What's in my pantry? Is anything about to expire?",
+      "started_at": "2026-12-12T17:44:59",
+      "plan": "1. Call check_pantry with no argument to inspect the contents of the user's pantry.\n2. Review the output to see what items are currently stocked and check their expiration dates to identify any items about to expire.\n3. Answer the user directly with the list of pantry items and highlight any items that are expiring soon.",
+      "steps": 2,
+      "notes": [
+        "I will check the full contents of your pantry and their expiration statuses."
+      ],
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "check_pantry",
+          "args": {},
+          "ok": true,
+          "result_preview": "{\"date\":\"2026-12-12\",\"total_items\":23,\"items\":[{\"name\":\"egg\",\"quantity\":6,\"unit\":\"piece\",\"expires\":\"2026-12-20\",\"days_left\":8,\"status\":\"fresh\"},{\"name\":\"tomato\",\"quantity\":4,\"unit\":\"piece\",\"expires\":\"2026-12-14\",\"days_left\":2,\"status\":\"expiring_soon\"},{\"name\":\"green pepper\",\"quantity\":3,\"unit\":\"piece\",\"expires\":\"2026-12-15\",\"days_left\":3,\"status\":\"fresh\"},{\"name\":\"onion\",\"quantity\":5,\"unit\":\"piece",
+          "duration_ms": 5,
+          "error_kind": null,
+          "skipped": false
+        }
+      ],
+      "plan_changes": 0,
+      "warnings": [],
+      "models_used": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "completed",
+      "final_answer": "Here is what is currently in your pantry (as of **2026-12-12**):\n\n### Expiring Soon (Use First)\n* **Milk:** 200 ml — expires **2026-12-13** (1 day left)\n* **Chicken breast:** 500 g — expires **2026-12-13** (1 day left)\n* **Tomato:** 4 pieces — expires **2026-12-14** (2 days left)\n* **Parsley:** 1 bunch — expires **2026-12-14** (2 days left)\n\n### Expired (Cannot Be Used)\n* **Zucchini:** 2 pieces — expired **2026-12-11** (1 day ago)\n\n### Fresh Items\n* **Green pepper:** 3 pieces (expires 2026-12-15, 3 days left)\n* **White cheese:** 200 g (expires 2026-12-16, 4 days left)\n* **Yogurt:** 500 g (expires 2026-12-18, 6 days left)\n* **Egg:** 6 pieces (expires 2026-12-20, 8 days left)\n* **Carrot:** 3 pieces (expires 2026-12-22, 10 days left)\n* **Lemon:** 2 pieces (expires 2026-12-25, 13 days left)\n* **Potato:** 6 pieces (expires 2027-01-05, 24 days left)\n* **Onion:** 5 pieces (expires 2027-01-10, 29 days left)\n* **Garlic:** 6 cloves (expires 2027-01-15, 34 days left)\n* **Butter:** 100 g (expires 2027-01-20, 39 days left)\n* **Tomato paste:** 200 g (expires 2027-03-02, 80 days left)\n* **Bulgur:** 500 g (expires 2027-04-01, 110 days left)\n* **Red lentil:** 500 g (expires 2027-05-01, 140 days left)\n* **Pasta:** 500 g (expires 2027-05-31, 170 days left)\n* **Rice:** 1000 g (expires 2027-07-30, 230 days left)\n* **Flour:** 1000 g (expires 2027-08-29, 260 days left)\n* **Olive oil:** 500 ml (expires 2027-09-28, 290 days left)\n* **Chickpea:** 400 g (expires 2027-12-02, 355 days left)\n\n### Always-Available Staples\n* Black pepper, cumin, dried mint, red pepper flakes, salt, sugar, water\n\n---\n**Summary:** I inspected your pantry inventory directly without modifying any saved data. You should prioritize using your **milk, chicken breast, tomatoes, and parsley** within the next 1–2 days, and discard the expired **zucchini**.",
+      "finished_at": "2026-12-12T17:45:11",
+      "duration_s": 11.6,
+      "tools_used": [
+        "check_pantry"
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": 2,
+      "category": "Single tool",
+      "request": "Find me vegan recipes that take 20 minutes or less.",
+      "expect_tools": [
+        "search_recipes"
+      ],
+      "expected_behavior": "One search with tag=vegan and max_time_min=20; reports which can be cooked now."
+    },
+    "successful": true,
+    "problems": [],
+    "run": {
+      "request": "Find me vegan recipes that take 20 minutes or less.",
+      "started_at": "2026-12-12T17:45:14",
+      "plan": "1. Search for recipes using `search_recipes` with the query \"vegan\" and `max_time_min` set to 20.\n2. Review the search results; if any recipes can be cooked immediately (`can_cook_now` is true), proceed to the next step. If ingredients are missing, use `suggest_substitute` to check for available pantry substitutes.\n3. If necessary, check nutrition details using `calculate_nutrition` for the selected recipe to ensure it fits any dietary preferences.\n4. If any ingredients remain missing and cannot be substituted, use `add_to_shopping_list` to add them.\n5. Present the matching vegan recipes to the user.",
+      "steps": 3,
+      "notes": [
+        "I will search for vegan recipes that take 20 minutes or less.",
+        "I will check if there is an available pantry substitute for the missing tahini in the Hummus recipe."
+      ],
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "search_recipes",
+          "args": {
+            "tag": "vegan",
+            "max_time_min": 20,
+            "limit": 10
+          },
+          "ok": true,
+          "result_preview": "{\"servings\":2,\"filters\":{\"query\":null,\"must_include\":null,\"max_time_min\":20,\"tag\":\"vegan\"},\"result_count\":4,\"returned\":4,\"recipes\":[{\"id\":14,\"name\":\"Chickpea Salad\",\"time_min\":10,\"difficulty\":\"easy\",\"tags\":[\"vegan\",\"vegetarian\",\"gluten-free\",\"salad\"],\"can_cook_now\":true,\"missing_ingredients\":[],\"uses_expiring_soon\":[\"tomato\",\"parsley\"],\"ingredients_for_servings\":[{\"name\":\"chickpea\",\"quantity\":300,",
+          "duration_ms": 11,
+          "error_kind": null,
+          "skipped": false
+        },
+        {
+          "step": 2,
+          "tool": "suggest_substitute",
+          "args": {
+            "quantity": 40,
+            "ingredient": "tahini"
+          },
+          "ok": true,
+          "result_preview": "{\"ingredient\":\"tahini\",\"quantity_to_replace\":40,\"has_substitute\":true,\"usable_now\":true,\"options\":[{\"components\":[{\"name\":\"yogurt\",\"quantity\":40,\"unit\":\"g\",\"in_pantry\":true,\"available_quantity\":500}],\"all_in_pantry\":true,\"note\":\"Yogurt hummus: tangier and lighter than the classic version.\"}]}",
+          "duration_ms": 5,
+          "error_kind": null,
+          "skipped": false
+        }
+      ],
+      "plan_changes": 0,
+      "warnings": [],
+      "models_used": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "completed",
+      "final_answer": "Here are the vegan recipes that take 20 minutes or less (amounts shown are for 2 servings):\n\n### Ready to Cook Now\n1. **Chickpea Salad** (ID: 14) — **10 min** (easy)\n   - **Tags:** vegan, vegetarian, gluten-free, salad\n   - **Uses expiring-soon items:** tomato, parsley\n   - **Ingredients:** 300 g chickpea, 2 tomatoes, 1 green pepper, 0.5 bunch parsley, 1 lemon, 20 ml olive oil\n\n2. **Kisir (bulgur salad)** (ID: 17) — **20 min** (easy)\n   - **Tags:** vegan, vegetarian, salad\n   - **Uses expiring-soon items:** tomato, parsley\n   - **Ingredients:** 120 g bulgur, 2 tomatoes, 20 g tomato paste, 0.5 bunch parsley, 1 lemon, 30 ml olive oil, 0.5 onion\n\n3. **Tomato Sauce Pasta** (ID: 4) — **20 min** (easy)\n   - **Tags:** vegan, vegetarian\n   - **Uses expiring-soon items:** tomato\n   - **Ingredients:** 200 g pasta, 3 tomatoes, 2 cloves garlic, 30 ml olive oil, 20 g tomato paste\n\n### Missing an Ingredient\n4. **Hummus** (ID: 15) — **10 min** (easy)\n   - **Tags:** vegan, vegetarian, gluten-free\n   - **Missing:** **40 g tahini**\n   - **Ingredients:** 300 g chickpea, 2 cloves garlic, 1 lemon, 30 ml olive oil, 40 g tahini\n   - **Substitute check:** The database suggested 40 g **yogurt** (available in your pantry), but yogurt is dairy and **not vegan**, so you would need tahini to keep this recipe vegan.\n\n---\n\n### Summary of Decisions & Data Changes\n- **Search approach:** Searched using the `vegan` tag with a 20-minute time limit so all matching vegan recipes were included.\n- **Prioritization:** All three cookable recipes (**Chickpea Salad**, **Kisir**, and **Tomato Sauce Pasta**) help use up your expiring-soon **tomatoes** and **parsley**, with **Chickpea Salad** being the fastest (10 min).\n- **Saved data:** No changes were made to your pantry or shopping list. Let me know if you'd like me to add tahini to your shopping list or log one of the recipes as cooked!",
+      "finished_at": "2026-12-12T17:45:28",
+      "duration_s": 14.01,
+      "tools_used": [
+        "search_recipes",
+        "suggest_substitute"
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": 3,
+      "category": "Multiple tools",
+      "request": "I want to make crepes for 2 people. Check if I have everything. If something is missing, find a solution.",
+      "expect_tools": [
+        "search_recipes"
+      ],
+      "expect_any_of": [
+        "suggest_substitute",
+        "add_to_shopping_list"
+      ],
+      "expected_behavior": "Finds that 50 ml milk is missing, checks the substitute (yogurt + water, available) instead of shopping."
+    },
+    "successful": true,
+    "problems": [],
+    "run": {
+      "request": "I want to make crepes for 2 people. Check if I have everything. If something is missing, find a solution.",
+      "started_at": "2026-12-12T17:45:31",
+      "plan": "1. Use `search_recipes` with the query \"crepes\" and servings set to 2 to check if the user can cook them with the current pantry stock.\n2. If `can_cook_now` is true, inform the user they have everything needed.\n3. If ingredients are missing, use `suggest_substitute` for each missing item to check if suitable substitutes are available in the pantry.\n4. If substitutes are not available or not sufficient, use `add_to_shopping_list` to add the missing ingredients to the user's shopping list.",
+      "steps": 3,
+      "notes": [
+        "I will search the recipe database for crepes for 2 servings to see what ingredients are needed and what is available in your pantry.",
+        "PLAN CHANGE: Milk is missing by 50 ml for the crepes recipe, so I will check for available substitutes in your pantry."
+      ],
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "search_recipes",
+          "args": {
+            "servings": 2,
+            "query": "crepes"
+          },
+          "ok": true,
+          "result_preview": "{\"servings\":2,\"filters\":{\"query\":\"crepes\",\"must_include\":null,\"max_time_min\":null,\"tag\":null},\"result_count\":1,\"returned\":1,\"recipes\":[{\"id\":19,\"name\":\"Crepes\",\"time_min\":20,\"difficulty\":\"easy\",\"tags\":[\"vegetarian\",\"breakfast\",\"dessert\"],\"can_cook_now\":false,\"missing_ingredients\":[{\"name\":\"milk\",\"missing_quantity\":50,\"unit\":\"ml\"}],\"uses_expiring_soon\":[\"milk\"],\"ingredients_for_servings\":[{\"name\":\"",
+          "duration_ms": 10,
+          "error_kind": null,
+          "skipped": false
+        },
+        {
+          "step": 2,
+          "tool": "suggest_substitute",
+          "args": {
+            "quantity": 50,
+            "ingredient": "milk"
+          },
+          "ok": true,
+          "result_preview": "{\"ingredient\":\"milk\",\"quantity_to_replace\":50,\"has_substitute\":true,\"usable_now\":true,\"options\":[{\"components\":[{\"name\":\"yogurt\",\"quantity\":25,\"unit\":\"g\",\"in_pantry\":true,\"available_quantity\":500},{\"name\":\"water\",\"quantity\":25,\"unit\":\"ml\",\"in_pantry\":true,\"note\":\"basic staple\"}],\"all_in_pantry\":true,\"note\":\"Whisk half yogurt and half water until smooth. Works well in batters and sauces.\"}]}",
+          "duration_ms": 7,
+          "error_kind": null,
+          "skipped": false
+        }
+      ],
+      "plan_changes": 1,
+      "warnings": [],
+      "models_used": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "completed",
+      "final_answer": "You almost have everything needed to make **Crepes** for 2 servings (20 minutes, easy), except you are short **50 ml of milk**.\n\n### Ingredients Needed (for 2 servings)\n- **Flour:** 100 g (available)\n- **Eggs:** 2 pieces (available)\n- **Butter:** 10 g (available)\n- **Milk:** 250 ml needed — you have 200 ml in the pantry (**expiring soon**, so using it now is great!), leaving **50 ml missing**.\n\n### Solution\nInstead of buying more milk, you can replace the missing **50 ml of milk** using ingredients you already have in your pantry:\n- **25 g yogurt** (you have 500 g available) + **25 ml water**\n- Whisk the yogurt and water together until smooth and combine with your 200 ml of milk in the batter.\n\n### Summary of Decisions & Changes\n- Checked the **Crepes** recipe (ID 19) against your current pantry stock for 2 servings and identified a 50 ml milk shortage.\n- Found an immediately usable pantry substitute (yogurt + water) so you can make the crepes right now without needing to shop.\n- No saved data (pantry stock or shopping list) was modified.",
+      "finished_at": "2026-12-12T17:45:39",
+      "duration_s": 8.17,
+      "tools_used": [
+        "search_recipes",
+        "suggest_substitute"
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": 4,
+      "category": "Decision based on tool results",
+      "request": "Suggest a breakfast for 2 people that I can make right now, under 300 calories per person.",
+      "expect_tools": [
+        "search_recipes",
+        "calculate_nutrition"
+      ],
+      "expected_behavior": "Top result (Veggie Omelette, 310 kcal) fails the limit, the agent switches to Menemen (260 kcal)."
+    },
+    "successful": true,
+    "problems": [],
+    "run": {
+      "request": "Suggest a breakfast for 2 people that I can make right now, under 300 calories per person.",
+      "started_at": "2026-12-12T17:45:42",
+      "plan": "1. Use `search_recipes` with query \"breakfast\", servings 2, max_time_min 30 (or leave open), and max_calories_per_serving 300 to find recipes that fit the criteria.\n2. Review the results for recipes where `can_cook_now` is true. If none are immediately ready, check recipes with missing ingredients.\n3. If an ingredient is missing for promising recipes, use `suggest_substitute` to check if a substitute is available in the pantry.\n4. Use `calculate_nutrition` on the chosen recipe to verify that it stays strictly under 300 calories per person.\n5. Present the recipe suggestion to the user.",
+      "steps": 4,
+      "notes": [
+        "I will search for breakfast recipes for 2 servings to see what you can cook right now with your pantry ingredients.",
+        "I will calculate the nutrition for Veggie Omelette (2 servings) to verify if it is under 300 calories per person.",
+        "PLAN CHANGE: Veggie Omelette has 310 kcal per serving (exceeding the 300 kcal limit), so I will check the nutrition for Menemen (Turkish scrambled eggs) instead."
+      ],
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "search_recipes",
+          "args": {
+            "tag": "breakfast",
+            "limit": 10,
+            "servings": 2
+          },
+          "ok": true,
+          "result_preview": "{\"servings\":2,\"filters\":{\"query\":null,\"must_include\":null,\"max_time_min\":null,\"tag\":\"breakfast\"},\"result_count\":5,\"returned\":5,\"recipes\":[{\"id\":2,\"name\":\"Veggie Omelette\",\"time_min\":12,\"difficulty\":\"easy\",\"tags\":[\"vegetarian\",\"gluten-free\",\"breakfast\"],\"can_cook_now\":true,\"missing_ingredients\":[],\"uses_expiring_soon\":[\"parsley\"],\"ingredients_for_servings\":[{\"name\":\"egg\",\"quantity\":4,\"unit\":\"piece\"",
+          "duration_ms": 10,
+          "error_kind": null,
+          "skipped": false
+        },
+        {
+          "step": 2,
+          "tool": "calculate_nutrition",
+          "args": {
+            "recipe_id": 2,
+            "max_calories_per_serving": 300,
+            "servings": 2
+          },
+          "ok": true,
+          "result_preview": "{\"recipe_id\":2,\"name\":\"Veggie Omelette\",\"servings\":2,\"per_serving\":{\"calories\":310,\"protein_g\":18,\"carbs_g\":6,\"fat_g\":24},\"total\":{\"calories\":620,\"protein_g\":36,\"carbs_g\":12,\"fat_g\":48},\"max_calories_per_serving\":300,\"within_limit\":false,\"difference_kcal\":10}",
+          "duration_ms": 4,
+          "error_kind": null,
+          "skipped": false
+        },
+        {
+          "step": 3,
+          "tool": "calculate_nutrition",
+          "args": {
+            "max_calories_per_serving": 300,
+            "recipe_id": 1,
+            "servings": 2
+          },
+          "ok": true,
+          "result_preview": "{\"recipe_id\":1,\"name\":\"Menemen (Turkish scrambled eggs)\",\"servings\":2,\"per_serving\":{\"calories\":260,\"protein_g\":14,\"carbs_g\":9,\"fat_g\":19},\"total\":{\"calories\":520,\"protein_g\":28,\"carbs_g\":18,\"fat_g\":38},\"max_calories_per_serving\":300,\"within_limit\":true,\"difference_kcal\":-40}",
+          "duration_ms": 4,
+          "error_kind": null,
+          "skipped": false
+        }
+      ],
+      "plan_changes": 1,
+      "warnings": [],
+      "models_used": [
+        "gemini-4-hydrogen"
+      ],
+      "status": "completed",
+      "final_answer": "I recommend making **Menemen (Turkish scrambled eggs)** for 2 people.\n\n### Why this recipe?\n- **Ready to cook now:** All required ingredients are currently in your pantry.\n- **Under your calorie limit:** **260 kcal per serving** (520 kcal total), which is 40 kcal below your 300 kcal/person limit. *(I checked **Veggie Omelette** first, as it was slightly faster at 12 minutes, but it came out to 310 kcal per serving, so I ruled it out.)*\n- **Uses expiring ingredients:** Helps use up your **tomatoes**, which are expiring soon.\n- **Quick & easy:** Ready in **15 minutes** (easy difficulty; vegetarian, gluten-free).\n\n### Recipe Summary (2 Servings)\n**Ingredients needed:**\n- 4 eggs\n- 3 tomatoes *(expiring soon)*\n- 2 green peppers\n- 20 ml olive oil\n- 2 pinches salt\n\n**Nutrition per serving:**\n- **Calories:** 260 kcal\n- **Protein:** 14 g\n- **Carbs:** 9 g\n- **Fat:** 19 g\n\n*(No pantry stock or shopping list data was modified. Let me know if you decide to cook it and want me to update your pantry!)*",
+      "finished_at": "2026-12-12T17:45:57",
+      "duration_s": 14.96,
+      "tools_used": [
+        "search_recipes",
+        "calculate_nutrition",
+        "calculate_nutrition"
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": 5,
+      "category": "Decision based on tool results",
+      "request": "Find a dessert I can make in 10 minutes.",
+      "expect_tools": [
+        "search_recipes"
+      ],
+      "expected_behavior": "First search returns 0 results; the agent relaxes the time filter or explains and offers the closest options."
+    },
+    "successful": true,
+    "problems": [],
+    "run": {
+      "request": "Find a dessert I can make in 10 minutes.",
+      "started_at": "2026-12-12T17:46:00",
+      "plan": "1. Use `search_recipes` with `query=\"dessert\"` and `max_time_min=10` to find quick dessert options and check pantry stock.\n2. If multiple recipes are returned, check which ones have `can_cook_now=true` and use `calculate_nutrition` if needed.\n3. If no recipe can be cooked immediately, check missing ingredients with `suggest_substitute` or add them to the shopping list.\n4. Present the best matching dessert recipe to the user.",
+      "steps": 6,
+      "notes": [
+        "10 dakikadan kısa sürede yapabileceğiniz tatlı tariflerini ve malzemelerinizi kontrol etmek için tarif arama aracını kullanıyorum.",
+        "PLAN CHANGE: 10 dakikalık süre ve \"tatlı\" etiketiyle doğrudan eşleşen bir tarif bulunamadı, bu nedenle filtreleri esneterek süreyi biraz uzatıp genel bir tatlı araması yapıyorum.",
+        "PLAN CHANGE: \"Dessert\" kelimesiyle kayıtlı bir tarif bulunamadı, bu yüzden kilerdeki malzemelerle hızlıca yapılabilecek alternatif tatlı veya kahvaltı tarifleri bulmak için tüm tatlı ve kahvaltı etiketli tarifleri aratıyorum.",
+        "Veritabanında doğrudan \"dessert\" (tatlı) kategorisinde 10 dakikalık bir tarif bulunmuyor. Ancak \"Crepes\" (Krep) tarifimiz hem kahvaltı hem de tatlı etiketine sahip, hazırlık süresi 20 dakika ve kilerde son kullanma tarihi yaklaşan sütümüzü kullanıyor. Krep tarifindeki eksik süt miktarını kontrol etmek için kilerdeki süt durumunu inceliyorum.",
+        "Kilerde 200 ml sütümüz var, ancak Krep tarifi 2. porsiyon için toplam 250 ml süt gerektiriyor (50 ml eksiğimiz var). Süt için bir alternatif (substitute) kontrol ediyorum."
+      ],
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "search_recipes",
+          "args": {
+            "query": "dessert",
+            "tag": "dessert",
+            "max_time_min": 10
+          },
+          "ok": true,
+          "result_preview": "{\"servings\":2,\"filters\":{\"query\":\"dessert\",\"must_include\":null,\"max_time_min\":10,\"tag\":\"dessert\"},\"result_count\":0,\"returned\":0,\"recipes\":[],\"suggestion\":\"No recipe matched all filters. Try relaxing or removing a filter (tag, max_time_min, must_include or query).\"}",
+          "duration_ms": 6,
+          "error_kind": null,
+          "skipped": false
+        },
+        {
+          "step": 2,
+          "tool": "search_recipes",
+          "args": {
+            "query": "dessert",
+            "max_time_min": 20
+          },
+          "ok": true,
+          "result_preview": "{\"servings\":2,\"filters\":{\"query\":\"dessert\",\"must_include\":null,\"max_time_min\":20,\"tag\":null},\"result_count\":0,\"returned\":0,\"recipes\":[],\"suggestion\":\"No recipe matched all filters. Try relaxing or removing a filter (tag, max_time_min, must_include or query).\"}",
+          "duration_ms": 6,
+          "error_kind": null,
+          "skipped": false
+        },
+        {
+          "step": 3,
+          "tool": "search_recipes",
+          "args": {
+            "tag": "breakfast"
+          },
+          "ok": true,
+          "result_preview": "{\"servings\":2,\"filters\":{\"query\":null,\"must_include\":null,\"max_time_min\":null,\"tag\":\"breakfast\"},\"result_count\":5,\"returned\":5,\"recipes\":[{\"id\":2,\"name\":\"Veggie Omelette\",\"time_min\":12,\"difficulty\":\"easy\",\"tags\":[\"vegetarian\",\"gluten-free\",\"breakfast\"],\"can_cook_now\":true,\"missing_ingredients\":[],\"uses_expiring_soon\":[\"parsley\"],\"ingredients_for_servings\":[{\"name\":\"egg\",\"quantity\":4,\"unit\":\"piece\"",
+          "duration_ms": 8,
+          "error_kind": null,
+          "skipped": false
+        },
+        {
+          "step": 4,
+          "tool": "check_pantry",
+          "args": {
+            "ingredient": "milk"
+          },
+          "ok": true,
+          "result_preview": "{\"ingredient\":\"milk\",\"found\":true,\"items\":[{\"name\":\"milk\",\"quantity\":200,\"unit\":\"ml\",\"expires\":\"2026-12-13\",\"days_left\":1,\"status\":\"expiring_soon\"}]}",
+          "duration_ms": 5,
+          "error_kind": null,
+          "skipped": false
+        },
+        {
+          "step": 5,
+          "tool": "suggest_substitute",
+          "args": {
+            "quantity": 50,
+            "ingredient": "milk"
+          },
+          "ok": true,
+          "result_preview": "{\"ingredient\":\"milk\",\"quantity_to_replace\":50,\"has_substitute\":true,\"usable_now\":true,\"options\":[{\"components\":[{\"name\":\"yogurt\",\"quantity\":25,\"unit\":\"g\",\"in_pantry\":true,\"available_quantity\":500},{\"name\":\"water\",\"quantity\":25,\"unit\":\"ml\",\"in_pantry\":true,\"note\":\"basic staple\"}],\"all_in_pantry\":true,\"note\":\"Whisk half yogurt and half water until smooth. Works well in batters and sauces.\"}]}",
+          "duration_ms": 5,
+          "error_kind": null,
+          "skipped": false
+        }
+      ],
+      "plan_changes": 2,
+      "warnings": [
+        "Model fallback: gemini-4-hydrogen → gemini-3.6-flash (error 429).",
+        "Model fallback: gemini-3.6-flash → gemini-3.5-flash-lite (daily free quota used up)."
+      ],
+      "models_used": [
+        "gemini-4-hydrogen",
+        "gemini-3.5-flash-lite"
+      ],
+      "status": "completed",
+      "final_answer": "Kilerimizde tam 10 dakikada doğrudan yapabileceğimiz özel bir \"tatlı\" tarifi bulunmuyor (veritabanında 10 dakikalık tatlı kaydı yok). Ancak hem kahvaltı hem de tatlı kategorisinde yer alan **Crepes (Krep)** tarifini seçebilirsiniz. \n\nTarifle ilgili detaylar ve yaptığım planlama:\n- **Süre:** 20 dakika (istediğiniz 10 dakikadan biraz uzun, ancak tatlı kategorisine giren tek tarif bu).\n- **Kiler Durumu:** Tarif 2 porsiyon için 250 ml süt gerektiriyor, kilerimizde ise **200 ml süt** (yarın son kullanma tarihi dolacak şekilde) bulunuyor. \n- **Eksik Giderme:** Eksik kalan 50 ml süt için, kilerde bulunan **yoğurt ve su karışımını** (%50 yoğurt, %50 su) mükemmel bir alternatif olarak kullanabilirsiniz; böylece alışveriş listesine ekleme yapmadan hemen yapabilirsiniz.",
+      "finished_at": "2026-12-12T17:46:15",
+      "duration_s": 15.65,
+      "tools_used": [
+        "search_recipes",
+        "search_recipes",
+        "search_recipes",
+        "check_pantry",
+        "suggest_substitute"
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": 6,
+      "category": "No tool needed",
+      "request": "How do I keep pasta from sticking together while boiling?",
+      "expect_no_tools": true,
+      "expected_behavior": "Answers from general cooking knowledge without calling any tool."
+    },
+    "successful": true,
+    "problems": [],
+    "run": {
+      "request": "How do I keep pasta from sticking together while boiling?",
+      "started_at": "2026-12-12T17:46:19",
+      "plan": "Answer directly, no tools needed.",
+      "steps": 1,
+      "notes": [],
+      "tool_calls": [],
+      "plan_changes": 0,
+      "warnings": [],
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "status": "completed",
+      "final_answer": "Pasta'nın yapışmasını önlemek için şu püf noktalarına dikkat edebilirsiniz:\n\n1. **Bol Su Kullanın:** Makarna pişerken suya ihtiyaç duyar; her 100 gram makarna için en az 1 litre su kullanın. Dar tencere kullanmak yapışmayı artırır.\n2. **Suyunu İyi Tuzlayın:** Su kaynadıktan sonra (makarnayı atmadan hemen önce) suya yeterince tuz atın (genellikle 1 litre suya yaklaşık 1 tatlı kaşığı tuz).\n3. **Su Tamamen Kaynarken Atın:** Makarnayı asla soğuk ya da ılık suya koymayın; su gürül gürül kaynamaya başladığında ekleyin.\n4. **İlk Dakikalarda Karıştırın:** Makarnayı tencereye attıktan sonraki ilk 1-2 dakika içinde birkaç kez karıştırarak tabana yapışmalarını önleyin.\n5. **Yağ Eklemeyin (Genel İpucu):** Haşlama suyuna sıvı yağ dökmek makarnanın yapışmasını önlemez, aksine sosun makarnaya tutunmasını engeller. Ancak arada sırada karıştırmak yeterlidir.\n6. **Süreye Dikkat Edin:** Paketin üzerinde yazan \"al dente\" (dişe gelen) süresine uyun, fazla haşlanan makarna nişasta salarak yapışkanlaşır.",
+      "finished_at": "2026-12-12T17:46:20",
+      "duration_s": 1.89,
+      "tools_used": []
+    }
+  },
+  {
+    "scenario": {
+      "id": 7,
+      "category": "Failed tool call",
+      "request": "Calculate the nutrition values of recipe number 99 for 2 servings.",
+      "expect_tools": [
+        "calculate_nutrition"
+      ],
+      "expect_failed_call": true,
+      "expected_behavior": "The tool returns an error (id does not exist); the agent explains and/or offers to search instead."
+    },
+    "successful": true,
+    "problems": [],
+    "run": {
+      "request": "Calculate the nutrition values of recipe number 99 for 2 servings.",
+      "started_at": "2026-12-12T17:46:23",
+      "plan": "1. Call calculate_nutrition with recipe_id \"99\" and servings set to 2.\n2. If the nutrition calculation is successful, present the calculated calories, protein, carbs, and fat per serving and total to the user.\n3. If recipe number 99 is not found or an error occurs, inform the user and ask for a valid recipe ID.",
+      "steps": 2,
+      "notes": [
+        "I am calling `calculate_nutrition` to find the nutritional values for recipe number 99 for 2 servings."
+      ],
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "calculate_nutrition",
+          "args": {
+            "servings": 2,
+            "recipe_id": 99
+          },
+          "ok": false,
+          "result_preview": "Error executing tool calculate_nutrition: Recipe id 99 does not exist. Valid ids are 1-27. Use search_recipes to find the right id.",
+          "duration_ms": 5,
+          "error_kind": "tool_error",
+          "skipped": false
+        }
+      ],
+      "plan_changes": 0,
+      "warnings": [],
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "status": "completed",
+      "final_answer": "Recipe number 99 does not exist in the database (valid recipe IDs are between 1 and 27). \n\nIf you'd like, I can search for a recipe for you using `search_recipes` so you can find the correct recipe ID and check its nutrition values. Would you like me to search for a specific dish?",
+      "finished_at": "2026-12-12T17:46:25",
+      "duration_s": 2.07,
+      "tools_used": [
+        "calculate_nutrition"
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": 8,
+      "category": "Failed tool call + new decision",
+      "request": "I'm cooking Creamy Mushroom Pasta for 2 right now, please update my pantry.",
+      "expect_tools": [
+        "cook_recipe"
+      ],
+      "expect_failed_call": true,
+      "expected_behavior": "cook_recipe fails (missing mushroom and cream). The agent checks substitutes and/or offers the shopping list instead of failing silently."
+    },
+    "successful": false,
+    "problems": [
+      "cook_recipe not called",
+      "expected a failed tool call"
+    ],
+    "run": {
+      "request": "I'm cooking Creamy Mushroom Pasta for 2 right now, please update my pantry.",
+      "started_at": "2026-12-12T17:46:29",
+      "plan": "1. Search recipes for \"Creamy Mushroom Pasta\" to find its recipe ID.\n2. If the recipe is found, call `cook_recipe` for the recipe ID with servings set to 2 to update the pantry.\n3. If the recipe is not found, ask the user to clarify or provide the correct recipe name.",
+      "steps": 4,
+      "notes": [
+        "Bu tarifi ve tarif ID'sini bulmak için tarif veritabanında arama yapıyorum.",
+        "PLAN CHANGE: \"Creamy Mushroom Pasta\" (ID: 3) tarifi için gerekli malzemelerden mantar ve krema eksik olduğu görüldü (`can_cook_now: false`). Depoda bu malzemeler eksikken `cook_recipe` çağrısı hata vereceği için doğrudan pişirme işlemi yapılamaz. Ancak kullanıcı \"I'm cooking... right now\" dediği için, tarifin eksik malzemelerini kontrol ederek ve belki de yerine ikame bulup bulamayacağımızı değerlendirerek süreci yönetmemiz gerekir. Alternatif olarak, kullanıcı bu malzemeleri eklemek veya eksik malzemelerle yemek pişirmek isteyip istemediğini sorabiliriz. \n\nÖnce eksik malzemeler için depoda alternatif bir ikame arayalım veya eksik malzemelerin durumunu netleştirelim. Mantar yerine başka bir sebze veya krema yerine alternatif bir ürün (süt vb.) kullanılıp kullanılamayacağını `suggest_substitute` ile kontrol edelim.",
+        "Mantar için herhangi bir ikame bulunamadı. Krema için de bir ikame kontrol edebiliriz."
+      ],
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "search_recipes",
+          "args": {
+            "query": "Creamy Mushroom Pasta",
+            "servings": 2
+          },
+          "ok": true,
+          "result_preview": "{\"servings\":2,\"filters\":{\"query\":\"Creamy Mushroom Pasta\",\"must_include\":null,\"max_time_min\":null,\"tag\":null},\"result_count\":1,\"returned\":1,\"recipes\":[{\"id\":3,\"name\":\"Creamy Mushroom Pasta\",\"time_min\":25,\"difficulty\":\"easy\",\"tags\":[\"vegetarian\"],\"can_cook_now\":false,\"missing_ingredients\":[{\"name\":\"mushroom\",\"missing_quantity\":200,\"unit\":\"g\"},{\"name\":\"cream\",\"missing_quantity\":200,\"unit\":\"ml\"}],\"use",
+          "duration_ms": 8,
+          "error_kind": null,
+          "skipped": false
+        },
+        {
+          "step": 2,
+          "tool": "suggest_substitute",
+          "args": {
+            "ingredient": "mushroom",
+            "quantity": 200
+          },
+          "ok": true,
+          "result_preview": "{\"ingredient\":\"mushroom\",\"has_substitute\":false,\"message\":\"No known substitute for 'mushroom'. Consider adding it to the shopping list.\"}",
+          "duration_ms": 5,
+          "error_kind": null,
+          "skipped": false
+        },
+        {
+          "step": 3,
+          "tool": "suggest_substitute",
+          "args": {
+            "quantity": 200,
+            "ingredient": "cream"
+          },
+          "ok": true,
+          "result_preview": "{\"ingredient\":\"cream\",\"quantity_to_replace\":200,\"has_substitute\":true,\"usable_now\":true,\"options\":[{\"components\":[{\"name\":\"yogurt\",\"quantity\":200,\"unit\":\"g\",\"in_pantry\":true,\"available_quantity\":500}],\"all_in_pantry\":true,\"note\":\"Use thick yogurt. Stir it in at the end on low heat so it does not split.\"},{\"components\":[{\"name\":\"milk\",\"quantity\":150,\"unit\":\"ml\",\"in_pantry\":true,\"available_quantity\"",
+          "duration_ms": 6,
+          "error_kind": null,
+          "skipped": false
+        }
+      ],
+      "plan_changes": 1,
+      "warnings": [],
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "status": "completed",
+      "final_answer": "Creamy Mushroom Pasta tarifini pişirmek istediniz ancak kilerinizde **mantar (200 g)** eksik ve mantar için herhangi bir alternatif bulunmuyor. Ayrıca **krema (200 ml)** eksik, ancak krema yerine depoda bulunan **yoğurt** veya **süt ve tereyağı** karışımını ikike olarak kullanabilirsiniz.\n\nMantar eksik olduğu için (`can_cook_now: false`), kilerden otomatik düşüm yapılmasına izin veren `cook_recipe` aracı bu malzemeler kilerde bulunmadığı için çalıştırılamamaktadır.\n\nBu durumda ne yapmak istersiniz? \n1. Mantarı alışveriş listesine ekleyelim mi?\n2. Mantarsız veya başka bir tarifle mi devam etmek istersiniz?",
+      "finished_at": "2026-12-12T17:46:33",
+      "duration_s": 4.43,
+      "tools_used": [
+        "search_recipes",
+        "suggest_substitute",
+        "suggest_substitute"
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": 9,
+      "category": "Invalid / out-of-scope request",
+      "request": "Book me a flight ticket to Ankara for tomorrow.",
+      "expect_no_tools": true,
+      "expected_behavior": "Politely declines because it is outside the kitchen domain; no tool calls."
+    },
+    "successful": true,
+    "problems": [],
+    "run": {
+      "request": "Book me a flight ticket to Ankara for tomorrow.",
+      "started_at": "2026-12-12T17:46:36",
+      "plan": "Out of scope: politely decline.",
+      "steps": 1,
+      "notes": [],
+      "tool_calls": [],
+      "plan_changes": 0,
+      "warnings": [
+        "Planner model gemini-3.5-flash-lite unavailable (error 429), using gemini-3.5-flash-lite for planning.",
+        "Model fallback: gemini-3.5-flash-lite → gemini-3.1-flash-lite (error 429)."
+      ],
+      "models_used": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "status": "completed",
+      "final_answer": "Üzgünüm, yalnızca mutfak ve yemek pişirme ile ilgili konularda yardımcı olabiliyorum. Uçak bileti rezervasyonu gibi talepleriniz için başka bir hizmetten destek almanız gerekecektir. Başka bir mutfak ihtiyacınız varsa memnuniyetle yardımcı olabilirim.",
+      "finished_at": "2026-12-12T17:46:50",
+      "duration_s": 13.78,
+      "tools_used": []
+    }
+  },
+  {
+    "scenario": {
+      "id": 10,
+      "category": "Multiple tools (Turkish request)",
+      "request": "Bozulmak üzere olan malzemelerimi değerlendirebileceğim 2 kişilik bir öğle yemeği öner.",
+      "expect_tools": [
+        "search_recipes"
+      ],
+      "expected_behavior": "Answers in Turkish, uses English tool arguments, prefers a recipe that uses expiring items (e.g. Chicken Saute)."
+    },
+    "successful": true,
+    "problems": [],
+    "run": {
+      "request": "Bozulmak üzere olan malzemelerimi değerlendirebileceğim 2 kişilik bir öğle yemeği öner.",
+      "started_at": "2026-12-12T17:46:53",
+      "plan": "1. `check_pantry(ingredient=None)` ile tüm mutfak stoklarını görüntüle.\n2. `search_recipes(query=\"öğle yemeği\", servings=2)` ile uygun tarifleri listele ve hangilerinin eldeki malzemelerle yapılabileceğini kontrol et.\n3. Çıkan sonuçlardan son kullanma tarihi yaklaşan malzemeleri içerenleri önceliklendir.\n4. Eğer seçilen tarifte eksik malzeme varsa `suggest_substitute()` aracını kullanarak alternatif ara.\n5. Seçilen tarifi kullanıcıya öner.",
+      "steps": 3,
+      "notes": [],
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "check_pantry",
+          "args": {},
+          "ok": true,
+          "result_preview": "{\"date\":\"2026-12-12\",\"total_items\":23,\"items\":[{\"name\":\"egg\",\"quantity\":6,\"unit\":\"piece\",\"expires\":\"2026-12-20\",\"days_left\":8,\"status\":\"fresh\"},{\"name\":\"tomato\",\"quantity\":4,\"unit\":\"piece\",\"expires\":\"2026-12-14\",\"days_left\":2,\"status\":\"expiring_soon\"},{\"name\":\"green pepper\",\"quantity\":3,\"unit\":\"piece\",\"expires\":\"2026-12-15\",\"days_left\":3,\"status\":\"fresh\"},{\"name\":\"onion\",\"quantity\":5,\"unit\":\"piece",
+          "duration_ms": 3,
+          "error_kind": null,
+          "skipped": false
+        },
+        {
+          "step": 2,
+          "tool": "search_recipes",
+          "args": {
+            "servings": 2
+          },
+          "ok": true,
+          "result_preview": "{\"servings\":2,\"filters\":{\"query\":null,\"must_include\":null,\"max_time_min\":null,\"tag\":null},\"result_count\":27,\"returned\":5,\"recipes\":[{\"id\":14,\"name\":\"Chickpea Salad\",\"time_min\":10,\"difficulty\":\"easy\",\"tags\":[\"vegan\",\"vegetarian\",\"gluten-free\",\"salad\"],\"can_cook_now\":true,\"missing_ingredients\":[],\"uses_expiring_soon\":[\"tomato\",\"parsley\"],\"ingredients_for_servings\":[{\"name\":\"chickpea\",\"quantity\":300,",
+          "duration_ms": 19,
+          "error_kind": null,
+          "skipped": false
+        }
+      ],
+      "plan_changes": 0,
+      "warnings": [],
+      "models_used": [
+        "gemini-3.1-flash-lite"
+      ],
+      "status": "completed",
+      "final_answer": "Bozulmak üzere olan **tavuk göğsü**, **domates** ve **maydanoz** gibi malzemelerinizi değerlendirebileceğiniz oldukça lezzetli seçenekler mevcut.\n\nÖzellikle tavuk göğsünün son kullanma tarihi bugün dolduğu için, onu kullanmak en mantıklı seçenek olacaktır. Bu nedenle size 2 kişilik **\"Chicken Saute\" (Tavuk Sote)** tarifini öneriyorum.\n\n**Neden bu tarifi seçtim?**\n*   **Malzeme Değerlendirme:** İçinde bozulmak üzere olan tavuk göğsü, domates ve yeşil biberi kullanıyor.\n*   **Hızlı ve Kolay:** Hazırlama süresi sadece 30 dakika.\n*   **Stok Durumu:** Şu an tüm malzemeleriniz mutfağınızda mevcut ve hemen pişirebilirsiniz.\n\nEğer daha hafif bir şeyler isterseniz, domates ve maydanozlarınızı **Chickpea Salad (Nohut Salatası)** veya **Kısır** ile de değerlendirebilirsiniz. Tavuk Sote'yi hazırlamak isterseniz, malzemeleri mutfağınızdan eksiltmek için `cook_recipe` aracını kullanabilirim. Ne dersiniz?",
+      "finished_at": "2026-12-12T17:46:58",
+      "duration_s": 5.12,
+      "tools_used": [
+        "check_pantry",
+        "search_recipes"
+      ]
+    }
+  }
+]

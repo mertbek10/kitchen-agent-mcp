@@ -1,0 +1,43 @@
+{
+  "_comment": "For each missing ingredient: substitute options. ratio = how much of the component replaces ONE unit of the original ingredient. Ingredients that are not listed here have no known substitute.",
+  "substitutes": {
+    "milk": [
+      {"components": [{"name": "yogurt", "ratio": 0.5, "unit": "g"}, {"name": "water", "ratio": 0.5, "unit": "ml"}],
+       "note": "Whisk half yogurt and half water until smooth. Works well in batters and sauces."}
+    ],
+    "cream": [
+      {"components": [{"name": "yogurt", "ratio": 1.0, "unit": "g"}],
+       "note": "Use thick yogurt. Stir it in at the end on low heat so it does not split."},
+      {"components": [{"name": "milk", "ratio": 0.75, "unit": "ml"}, {"name": "butter", "ratio": 0.25, "unit": "g"}],
+       "note": "Melt the butter into the milk. Lighter than cream but similar in sauces."}
+    ],
+    "tahini": [
+      {"components": [{"name": "yogurt", "ratio": 1.0, "unit": "g"}],
+       "note": "Yogurt hummus: tangier and lighter than the classic version."}
+    ],
+    "kashar cheese": [
+      {"components": [{"name": "white cheese", "ratio": 1.0, "unit": "g"}],
+       "note": "White cheese melts less but gives a similar salty taste."}
+    ],
+    "ground beef": [
+      {"components": [{"name": "chicken breast", "ratio": 1.0, "unit": "g"}],
+       "note": "Chop the chicken very finely or pulse it in a food processor."}
+    ],
+    "eggplant": [
+      {"components": [{"name": "zucchini", "ratio": 1.0, "unit": "piece"}],
+       "note": "Zucchini can be stuffed the same way and cooks faster."}
+    ],
+    "flatbread": [
+      {"components": [{"name": "flour", "ratio": 60, "unit": "g"}, {"name": "water", "ratio": 35, "unit": "ml"}],
+       "note": "Make a quick pan flatbread: knead flour, water and a pinch of salt, roll thin, cook 1 minute per side."}
+    ],
+    "butter": [
+      {"components": [{"name": "olive oil", "ratio": 0.8, "unit": "ml"}],
+       "note": "Use a bit less olive oil than butter."}
+    ],
+    "egg": [
+      {"components": [{"name": "yogurt", "ratio": 50, "unit": "g"}],
+       "note": "Only for batters and baking. Not for egg dishes like menemen."}
+    ]
+  }
+}

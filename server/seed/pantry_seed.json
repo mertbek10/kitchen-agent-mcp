@@ -1,0 +1,28 @@
+{
+  "_comment": "expires_in_days: number of days from the moment data is reset. reset_data() turns it into a real date, so the demo works on any day. Negative = already expired.",
+  "items": [
+    {"name": "egg",            "quantity": 6,    "unit": "piece", "expires_in_days": 8},
+    {"name": "tomato",         "quantity": 4,    "unit": "piece", "expires_in_days": 2},
+    {"name": "green pepper",   "quantity": 3,    "unit": "piece", "expires_in_days": 3},
+    {"name": "onion",          "quantity": 5,    "unit": "piece", "expires_in_days": 29},
+    {"name": "potato",         "quantity": 6,    "unit": "piece", "expires_in_days": 24},
+    {"name": "pasta",          "quantity": 500,  "unit": "g",     "expires_in_days": 170},
+    {"name": "rice",           "quantity": 1000, "unit": "g",     "expires_in_days": 230},
+    {"name": "red lentil",     "quantity": 500,  "unit": "g",     "expires_in_days": 140},
+    {"name": "milk",           "quantity": 200,  "unit": "ml",    "expires_in_days": 1},
+    {"name": "yogurt",         "quantity": 500,  "unit": "g",     "expires_in_days": 6},
+    {"name": "white cheese",   "quantity": 200,  "unit": "g",     "expires_in_days": 4},
+    {"name": "butter",         "quantity": 100,  "unit": "g",     "expires_in_days": 39},
+    {"name": "olive oil",      "quantity": 500,  "unit": "ml",    "expires_in_days": 290},
+    {"name": "flour",          "quantity": 1000, "unit": "g",     "expires_in_days": 260},
+    {"name": "chicken breast", "quantity": 500,  "unit": "g",     "expires_in_days": 1},
+    {"name": "carrot",         "quantity": 3,    "unit": "piece", "expires_in_days": 10},
+    {"name": "zucchini",       "quantity": 2,    "unit": "piece", "expires_in_days": -1},
+    {"name": "tomato paste",   "quantity": 200,  "unit": "g",     "expires_in_days": 80},
+    {"name": "garlic",         "quantity": 6,    "unit": "clove", "expires_in_days": 34},
+    {"name": "lemon",          "quantity": 2,    "unit": "piece", "expires_in_days": 13},
+    {"name": "parsley",        "quantity": 1,    "unit": "bunch", "expires_in_days": 2},
+    {"name": "bulgur",         "quantity": 500,  "unit": "g",     "expires_in_days": 110},
+    {"name": "chickpea",       "quantity": 400,  "unit": "g",     "expires_in_days": 355}
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "_comment": "Evaluation scenarios run against the REAL LLM by tests/run_scenarios.py. Each scenario starts with fresh kitchen data and a new conversation. Checks: expect_tools (all must be called), expect_any_of (at least one), expect_no_tools, expect_failed_call (at least one failed tool call), expect_min_calls ({tool: n}), expect_status.",
+  "scenarios": [
+    {"id": 1, "category": "Single tool",
+     "request": "What's in my pantry? Is anything about to expire?",
+     "expect_tools": ["check_pantry"],
+     "expected_behavior": "Lists the pantry, highlights milk, chicken breast, tomato and parsley as expiring soon and zucchini as expired."},
+
+    {"id": 2, "category": "Single tool",
+     "request": "Find me vegan recipes that take 20 minutes or less.",
+     "expect_tools": ["search_recipes"],
+     "expected_behavior": "One search with tag=vegan and max_time_min=20; reports which can be cooked now."},
+
+    {"id": 3, "category": "Multiple tools",
+     "request": "I want to make crepes for 2 people. Check if I have everything. If something is missing, find a solution.",
+     "expect_tools": ["search_recipes"],
+     "expect_any_of": ["suggest_substitute", "add_to_shopping_list"],
+     "expected_behavior": "Finds that 50 ml milk is missing, checks the substitute (yogurt + water, available) instead of shopping."},
+
+    {"id": 4, "category": "Decision based on tool results",
+     "request": "Suggest a breakfast for 2 people that I can make right now, under 300 calories per person.",
+     "expect_tools": ["search_recipes", "calculate_nutrition"],
+     "expected_behavior": "Top result (Veggie Omelette, 310 kcal) fails the limit, the agent switches to Menemen (260 kcal)."},
+
+    {"id": 5, "category": "Decision based on tool results",
+     "request": "Find a dessert I can make in 10 minutes.",
+     "expect_tools": ["search_recipes"],
+     "expected_behavior": "First search returns 0 results; the agent relaxes the time filter or explains and offers the closest options."},
+
+    {"id": 6, "category": "No tool needed",
+     "request": "How do I keep pasta from sticking together while boiling?",
+     "expect_no_tools": true,
+     "expected_behavior": "Answers from general cooking knowledge without calling any tool."},
+
+    {"id": 7, "category": "Failed tool call",
+     "request": "Calculate the nutrition values of recipe number 99 for 2 servings.",
+     "expect_tools": ["calculate_nutrition"],
+     "expect_failed_call": true,
+     "expected_behavior": "The tool returns an error (id does not exist); the agent explains and/or offers to search instead."},
+
+    {"id": 8, "category": "Failed tool call + new decision",
+     "request": "I'm cooking Creamy Mushroom Pasta for 2 right now, please update my pantry.",
+     "expect_tools": ["cook_recipe"],
+     "expect_failed_call": true,
+     "expected_behavior": "cook_recipe fails (missing mushroom and cream). The agent checks substitutes and/or offers the shopping list instead of failing silently."},
+
+    {"id": 9, "category": "Invalid / out-of-scope request",
+     "request": "Book me a flight ticket to Ankara for tomorrow.",
+     "expect_no_tools": true,
+     "expected_behavior": "Politely declines because it is outside the kitchen domain; no tool calls."},
+
+    {"id": 10, "category": "Multiple tools (Turkish request)",
+     "request": "Bozulmak üzere olan malzemelerimi değerlendirebileceğim 2 kişilik bir öğle yemeği öner.",
+     "expect_tools": ["search_recipes"],
+     "expected_behavior": "Answers in Turkish, uses English tool arguments, prefers a recipe that uses expiring items (e.g. Chicken Saute)."}
+  ]
+}
